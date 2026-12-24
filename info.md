@@ -6,7 +6,7 @@
 
 ## Overview
 
-End-to-end intro pipeline: clean mixed-type passenger records, engineer title/family/cabin features, compare logistic regression against gradient boosting, and explain predictions with SHAP. The canonical first supervised-learning project.
+End-to-end intro pipeline: clean mixed-type passenger records, engineer title/family/cabin features, compare logistic regression, random forest and gradient boosting, and explain predictions with SHAP. The canonical first supervised-learning project.
 
 ## Motivation
 
@@ -19,9 +19,10 @@ Survival on the Titanic was far from random; the records show how sex, class and
 
 ## Data
 
-About 891 labelled rows plus an unlabelled test set. Age and Cabin have many missing values. Kaggle requires accepting the competition rules before download.
+All 1,309 passengers with known outcomes, from OpenML. Age is missing for 263 and cabin for 1,014. The lifeboat and body-recovery columns were recorded after the sinking, so they are dropped.
 
-- <https://www.kaggle.com/competitions/titanic/data>
+- <https://www.openml.org/d/40945>
+- The better-known Kaggle version has 891 labelled passengers and needs an account: <https://www.kaggle.com/competitions/titanic/data>
 
 ## Approach
 
@@ -30,7 +31,7 @@ About 891 labelled rows plus an unlabelled test set. Age and Cabin have many mis
 - **Model and compare:** Fit a majority-class and a sex-only rule, then logistic regression, random forest and gradient boosting with stratified 5-fold CV.
 - **Explain:** Use SHAP to show which features drive individual predictions and check that they make historical sense.
 
-**Models compared:** Sex-only rule, logistic regression, random forest, LightGBM.
+**Models compared:** Majority class, sex-only rule, logistic regression, random forest, XGBoost.
 
 ## How success is measured
 
@@ -47,7 +48,11 @@ A notebook report and a small CLI that scores a passenger and prints the explana
 
 ## Technology
 
-Python, pandas, scikit-learn, LightGBM, SHAP
+Python, pandas, scikit-learn, XGBoost, SHAP
+
+## Result
+
+The chosen random forest reached 0.824 accuracy and 0.875 ROC-AUC on 261 held-out passengers. See the [README](README.md) for the full comparison and limitations.
 
 ## Possible extensions
 

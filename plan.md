@@ -12,13 +12,24 @@
 - A working deliverable: a notebook report and a small CLI that scores a passenger and prints the explanation.
 - Another person can reproduce the results from a clean clone.
 
+## Outcome
+
+Complete. Results are in the [README](README.md). The accuracy goal of about 0.82 was narrowly missed in cross-validation (0.807) and met on the held-out test (0.824). The gain over the sex-only rule is about 3 points in both.
+
+What changed from the original plan:
+
+- **Data source:** OpenML instead of Kaggle. It needs no login and every passenger is labelled (1,309 instead of 891).
+- **XGBoost instead of LightGBM:** its standard Windows package can train on an NVIDIA GPU.
+- **Added a second validation** that keeps people on the same ticket together, because companions often shared a fate.
+- **Added a held-out test set,** used once at the end.
+
 ## Phases
 
 ### Phase 0: Setup and data
 
 - Create the environment and pin dependencies.
 - Obtain the data from the sources in [info.md](info.md), read the licence terms and record versions.
-- Note the known issues before modelling: About 891 labelled rows plus an unlabelled test set. Age and Cabin have many missing values. Kaggle requires accepting the competition rules before download.
+- Note the known issues before modelling: age is missing for 263 of 1,309 passengers and cabin for 1,014. The lifeboat and body columns reveal the outcome and must be dropped.
 - Fix the evaluation split and random seeds before training anything.
 
 ### Phase 1: Explore missingness
@@ -45,7 +56,7 @@ Use SHAP to show which features drive individual predictions and check that they
 
 ## Models to compare
 
-Sex-only rule, logistic regression, random forest, LightGBM.
+Majority class, sex-only rule, logistic regression, random forest, XGBoost.
 
 Start with the simplest option and keep each added piece of complexity only if it measurably helps.
 
@@ -62,13 +73,13 @@ Stratified 5-fold accuracy and ROC-AUC; target CV accuracy around 0.82 and beat 
 
 ## Tools
 
-Python, pandas, scikit-learn, LightGBM, SHAP
+Python, pandas, scikit-learn, XGBoost, SHAP, uv, pytest
 
 ## Progress
 
-- [ ] Phase 0: Setup and data
-- [ ] Phase 1: Explore missingness
-- [ ] Phase 2: Engineer features
-- [ ] Phase 3: Model and compare
-- [ ] Phase 4: Explain
-- [ ] Phase 5: Package and write up
+- [x] Phase 0: Setup and data
+- [x] Phase 1: Explore missingness
+- [x] Phase 2: Engineer features
+- [x] Phase 3: Model and compare
+- [x] Phase 4: Explain
+- [x] Phase 5: Package and write up
